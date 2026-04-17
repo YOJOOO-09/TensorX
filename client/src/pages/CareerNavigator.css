@@ -1,0 +1,169 @@
+/* ── Career Navigator Page ─────────────────────────────────── */
+.navigator-page {
+  padding-top: 120px;
+  min-height: 100vh;
+}
+
+.navigator-page__header {
+  margin-bottom: var(--sp-48);
+}
+
+/* ── Wizard ── */
+.wizard {
+  max-width: 680px;
+}
+
+.wizard__progress {
+  margin-bottom: var(--sp-32);
+  display: flex;
+  gap: var(--sp-32);
+  flex-wrap: wrap;
+}
+
+.wizard__step {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8);
+  opacity: 0.4;
+  transition: opacity var(--duration-normal) var(--ease-smooth);
+}
+
+.wizard__step--active {
+  opacity: 1;
+}
+
+.wizard__step-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-circle);
+  background: var(--ghost-cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: var(--fw-bold);
+}
+
+.wizard__step--active .wizard__step-dot {
+  background: var(--ink-black);
+  color: var(--canvas-cream);
+}
+
+.wizard__content {
+  min-height: 340px;
+}
+
+.wizard__fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-24);
+}
+
+.wizard__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-16);
+  margin-top: var(--sp-24);
+}
+
+/* ── Results ── */
+.results__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--sp-16);
+  margin-bottom: var(--sp-32);
+}
+
+.results__actions {
+  display: flex;
+  gap: var(--sp-12);
+  align-items: center;
+}
+
+.results__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-24);
+}
+
+/* ── University Card ── */
+.uni-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--sp-24);
+}
+
+.uni-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.uni-card__rank {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  font-size: 13px;
+  font-weight: var(--fw-bold);
+  color: var(--signal-orange);
+}
+
+.uni-card__match {
+  margin-top: var(--sp-16);
+}
+
+.uni-card__match-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-12);
+}
+
+.uni-card__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-12);
+  margin-top: var(--sp-16);
+}
+
+.uni-card__detail {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  font-size: 13px;
+  color: var(--slate-gray);
+}
+
+.uni-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: var(--sp-16);
+}
+
+/* Responsive */
+@media (max-width: 1023px) {
+  .results__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .navigator-page {
+    padding-top: 100px;
+  }
+
+  .results__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .results__header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .results__actions {
+    width: 100%;
+  }
+}

@@ -1,0 +1,227 @@
+/* ── Dashboard Page ────────────────────────────────────────── */
+.dashboard-page {
+  padding-top: 120px;
+  min-height: 100vh;
+  padding-bottom: var(--sp-64);
+}
+
+.dashboard-page__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--sp-40);
+}
+
+.dashboard-streak {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-12);
+  padding: var(--sp-12) var(--sp-24);
+  background: var(--white);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-subtle);
+}
+
+/* Dashboard Grid */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr 1fr;
+  grid-template-rows: auto auto auto;
+  gap: var(--sp-24);
+}
+
+.dashboard-profile {
+  grid-row: 1 / 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dashboard-profile__ring svg {
+  width: 140px;
+  height: 140px;
+  margin-top: var(--sp-16);
+}
+
+.dashboard-stats {
+  grid-column: 2 / 4;
+}
+
+.dashboard-stats__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--sp-12);
+}
+
+.dashboard-quests {
+  grid-column: 1 / 3;
+}
+
+.dashboard-shortlist {
+  grid-column: 3;
+}
+
+.dashboard-badges {
+  grid-column: 1 / 2;
+}
+
+.dashboard-actions {
+  grid-column: 2 / 4;
+}
+
+/* Quest List */
+.quest-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-16);
+}
+
+.quest-item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-12);
+}
+
+.quest-item__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-circle);
+  background: var(--lifted-cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--signal-orange);
+  flex-shrink: 0;
+}
+
+.quest-item__content {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Shortlist */
+.shortlist-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp-12) 0;
+  border-bottom: 1px solid var(--ghost-cream);
+}
+
+.shortlist-item:last-child {
+  border-bottom: none;
+}
+
+/* Badges Grid */
+.badges-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-12);
+}
+
+.badge-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-12);
+  border-radius: var(--radius-consent);
+  background: var(--lifted-cream);
+  opacity: 0.35;
+  transition: opacity var(--duration-normal) var(--ease-smooth);
+}
+
+.badge-item--earned {
+  opacity: 1;
+}
+
+.badge-item__icon {
+  font-size: 28px;
+}
+
+/* Actions */
+.actions-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-8);
+}
+
+.action-item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-12);
+  padding: var(--sp-12) var(--sp-16);
+  border-radius: var(--radius-button);
+  text-decoration: none;
+  color: var(--ink-black);
+  transition: background var(--duration-normal) var(--ease-smooth);
+}
+
+.action-item:hover {
+  background: var(--lifted-cream);
+}
+
+/* Responsive */
+@media (max-width: 1023px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .dashboard-profile {
+    grid-row: auto;
+    grid-column: 1 / 3;
+  }
+
+  .dashboard-stats {
+    grid-column: 1 / 3;
+  }
+
+  .dashboard-stats__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dashboard-quests {
+    grid-column: 1 / 3;
+  }
+
+  .dashboard-shortlist {
+    grid-column: 1 / 3;
+  }
+
+  .dashboard-badges {
+    grid-column: 1;
+  }
+
+  .dashboard-actions {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 767px) {
+  .dashboard-page {
+    padding-top: 100px;
+  }
+
+  .dashboard-page__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-16);
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-profile,
+  .dashboard-stats,
+  .dashboard-quests,
+  .dashboard-shortlist,
+  .dashboard-badges,
+  .dashboard-actions {
+    grid-column: 1;
+  }
+
+  .dashboard-stats__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

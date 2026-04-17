@@ -1,0 +1,111 @@
+/* ── Admission Predictor Page ──────────────────────────────── */
+.predictor-page {
+  padding-top: 120px;
+  min-height: 100vh;
+}
+
+.predictor-page__header {
+  margin-bottom: var(--sp-48);
+}
+
+.predictor-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-40);
+  align-items: start;
+}
+
+.predictor-form {
+  position: sticky;
+  top: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-20, 20px);
+}
+
+.predictor-results {
+  min-height: 400px;
+}
+
+.predictor-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  border-radius: var(--radius-stadium);
+  text-align: center;
+}
+
+/* Gauges */
+.gauges-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--sp-24);
+}
+
+.gauge {
+  text-align: center;
+}
+
+.gauge__svg {
+  width: 130px;
+  height: 130px;
+}
+
+.gauge__label {
+  margin-top: var(--sp-8);
+  font-weight: var(--fw-medium);
+}
+
+/* Comparison Table */
+.predictor-table {
+  overflow-x: auto;
+}
+
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.comparison-table th {
+  text-align: left;
+  font-size: 12px;
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--slate-gray);
+  padding: var(--sp-12) var(--sp-16);
+  border-bottom: 1px solid var(--dust-taupe);
+}
+
+.comparison-table td {
+  padding: var(--sp-12) var(--sp-16);
+  font-size: 14px;
+  border-bottom: 1px solid var(--ghost-cream);
+}
+
+.comparison-table tbody tr:hover {
+  background: var(--lifted-cream);
+}
+
+/* Responsive */
+@media (max-width: 1023px) {
+  .predictor-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .predictor-form {
+    position: static;
+  }
+}
+
+@media (max-width: 767px) {
+  .predictor-page {
+    padding-top: 100px;
+  }
+
+  .gauges-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

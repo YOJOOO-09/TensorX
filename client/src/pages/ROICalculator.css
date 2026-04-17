@@ -1,0 +1,106 @@
+/* ── ROI Calculator Page ───────────────────────────────────── */
+.roi-page {
+  padding-top: 120px;
+  min-height: 100vh;
+  padding-bottom: var(--sp-64);
+}
+
+.roi-page__header {
+  margin-bottom: var(--sp-48);
+}
+
+.roi-layout {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: var(--sp-40);
+  align-items: start;
+}
+
+.roi-inputs {
+  position: sticky;
+  top: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+}
+
+.roi-inputs::-webkit-scrollbar {
+  width: 4px;
+}
+
+.roi-inputs::-webkit-scrollbar-thumb {
+  background: var(--dust-taupe);
+  border-radius: 2px;
+}
+
+/* Metrics Grid */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-16);
+}
+
+.metric-card {
+  box-shadow: var(--shadow-card);
+}
+
+/* Chart Card */
+.chart-card {
+  padding: var(--sp-32);
+}
+
+/* Summary */
+.roi-summary {
+  padding: var(--sp-32);
+}
+
+.summary-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-12);
+}
+
+.summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Recharts overrides */
+.recharts-default-legend {
+  padding-top: 16px !important;
+}
+
+.recharts-legend-item-text {
+  font-family: var(--font-primary) !important;
+  font-size: 13px !important;
+  color: var(--ink-black) !important;
+}
+
+/* Responsive */
+@media (max-width: 1023px) {
+  .roi-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .roi-inputs {
+    position: static;
+    max-height: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .roi-page {
+    padding-top: 100px;
+  }
+
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-card {
+    padding: var(--sp-16);
+  }
+}
